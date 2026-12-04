@@ -10,7 +10,7 @@ import { metadata as donateMetadata } from "../app/donate/page.tsx";
 import { GET as getBlogFeed } from "../app/feed.xml/route.ts";
 import { metadata as lectioMetadata } from "../app/lectio-divina/page.tsx";
 import { GET as getLiturgyFeed } from "../app/liturgia/feed.xml/route.ts";
-import { metadata as liturgyIndexMetadata } from "../app/liturgia/page.tsx";
+import { generateMetadata as generateLiturgyIndexMetadata } from "../app/liturgia/page.tsx";
 import { metadata as privacidadeMetadata } from "../app/privacidade/page.tsx";
 import robots from "../app/robots.ts";
 import sitemap from "../app/sitemap.ts";
@@ -54,7 +54,7 @@ test("buildPageMetadata preenche canonical, OpenGraph 1200x630 e Twitter card se
 test("todas as rotas estáticas exportam OpenGraph 1200x630 e canonical próprio", () => {
   const pages = [
     { meta: homeMetadata, url: SITE_URL },
-    { meta: liturgyIndexMetadata, url: `${SITE_URL}/liturgia` },
+    { meta: generateLiturgyIndexMetadata(), url: `${SITE_URL}/liturgia` },
     { meta: acompanharMetadata, url: `${SITE_URL}/acompanhar` },
     { meta: lectioMetadata, url: `${SITE_URL}/lectio-divina` },
     { meta: tempoMetadata, url: `${SITE_URL}/tempo-liturgico` },

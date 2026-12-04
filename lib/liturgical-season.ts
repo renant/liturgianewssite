@@ -257,3 +257,57 @@ export function describeCalendarMonth(year: number, month: number): {
     liturgicalHighlights: monthData.highlights,
   };
 }
+
+export type LiturgicalSeasonName =
+  | "Tempo do Advento"
+  | "Tempo do Natal"
+  | "Tempo da Quaresma"
+  | "Tríduo Pascal"
+  | "Tempo Pascal"
+  | "Tempo Comum";
+
+function getEasterSundayUtc(year: number): Date {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+function addUtcDays(date: Date, days: number): Date {
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + days));
+}
+
+// Batismo do Senhor no calendário do Brasil: a Epifania cai no domingo entre 2 e 8 de janeiro;
+// o Batismo é no domingo seguinte, ou na segunda-feira quando a Epifania cai em 7 ou 8 de janeiro.
+function getBaptismOfTheLordUtc(year: number): Date {
+  const jan2 = new Date(Date.UTC(year, 0, 2));
+  const epiphany = addUtcDays(jan2, (7 - jan2.getUTCDay()) % 7);
+  return epiphany.getUTCDate() >= 7 ? addUtcDays(epiphany, 1) : addUtcDays(epiphany, 7);
+}
+
+export function getLiturgicalSeasonByDate(isoDate: string): LiturgicalSeasonName {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const current = new Date(Date.UTC(y, m - 1, d));
+  if (current <= getBaptismOfTheLordUtc(y)) return "Tempo do Natal";
+  if (current >= new Date(Date.UTC(y, 11, 25))) return "Tempo do Natal";
+  if (current >= getFirstAdventSundayUtc(y)) return "Tempo do Advento";
+  const easter = getEasterSundayUtc(y);
+  const ashWednesday = addUtcDays(easter, -46);
+  const goodFriday = addUtcDays(easter, -2);
+  const pentecost = addUtcDays(easter, 49);
+  if (current >= ashWednesday && current < goodFriday) return "Tempo da Quaresma";
+  if (current >= goodFriday && current < easter) return "Tríduo Pascal";
+  if (current >= easter && current <= pentecost) return "Tempo Pascal";
+  return "Tempo Comum";
+}
