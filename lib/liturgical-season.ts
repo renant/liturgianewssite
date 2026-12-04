@@ -36,6 +36,7 @@ export function describeLiturgicalCelebration(
 ): LiturgicalSeasonInfo {
   const lower = title.toLocaleLowerCase("pt-BR");
   const { sundayCycle, weekdayCycle } = getLiturgicalCycles(isoDate);
+  const season = getLiturgicalSeasonByDate(isoDate);
 
   let rank = "Féria";
   if (lower.includes("solenidade") || lower.includes("domingo de ramos") || lower.includes("páscoa")) {
@@ -58,111 +59,100 @@ export function describeLiturgicalCelebration(
     lower.includes("simão e judas") ||
     lower.includes("andré, apóstolo");
 
-  if (lower.includes("advento")) {
-    const isGaudete = lower.includes("3º domingo do advento");
-    return {
-      season: "Tempo do Advento",
-      color: isGaudete ? "Rosa ou Roxo" : rank === "Solenidade" || rank === "Festa" ? "Branco" : isMartyr ? "Vermelho" : "Roxo",
-      colorBadgeClass: isGaudete
-        ? "bg-pink-100 text-pink-900 border-pink-300"
-        : "bg-purple-100 text-purple-900 border-purple-300",
-      rank,
-      sundayCycle,
-      weekdayCycle,
+  const isGaudete = season === "Tempo do Advento" && lower.includes("3º domingo do advento");
+  const isPentecost = lower.includes("pentecostes");
+  const isAllSouls = lower.includes("defuntos");
+  const isGoodFriday =
+    lower.includes("sexta-feira santa") || lower.includes("paixão do senhor");
+  const isWhiteCelebration =
+    rank === "Solenidade" ||
+    rank === "Festa" ||
+    (rank === "Memória" && !isMartyr && !isAllSouls);
+
+  const red = {
+    color: "Vermelho",
+    colorBadgeClass: "bg-red-100 text-red-900 border-red-300",
+  };
+  const white = {
+    color: "Branco",
+    colorBadgeClass: "bg-amber-50 text-amber-950 border-amber-300",
+  };
+  const purple = {
+    color: "Roxo",
+    colorBadgeClass: "bg-purple-100 text-purple-900 border-purple-300",
+  };
+  const green = {
+    color: "Verde",
+    colorBadgeClass: "bg-emerald-100 text-emerald-900 border-emerald-300",
+  };
+  const rose = {
+    color: "Rosa ou Roxo",
+    colorBadgeClass: "bg-pink-100 text-pink-900 border-pink-300",
+  };
+
+  let vestment = green;
+  if (isGaudete) {
+    vestment = rose;
+  } else if (isAllSouls) {
+    vestment = purple;
+  } else if (isPentecost || isMartyr || isGoodFriday) {
+    vestment = red;
+  } else if (isWhiteCelebration) {
+    vestment = white;
+  } else if (season === "Tempo do Advento" || season === "Tempo da Quaresma") {
+    vestment = purple;
+  } else if (season === "Tempo do Natal" || season === "Tempo Pascal" || season === "Tríduo Pascal") {
+    vestment = white;
+  }
+
+  const texts: Record<LiturgicalSeasonName, { summary: string; prayerFocus: string }> = {
+    "Tempo do Advento": {
       summary:
         "O Tempo do Advento possui dupla característica: é tempo de preparação para as solenidades do Natal, em que recordamos a primeira vinda do Filho de Deus entre os homens, e simultaneamente tempo em que os corações se voltam para a expectativa da segunda vinda de Cristo no fim dos tempos (Normas Universais sobre o Ano Litúrgico, n. 39).",
       prayerFocus:
         "Cultive a vigilância interior, a sobriedade alegre e a escuta das profecias messiânicas de Isaías, preparando na família e na consciência uma morada reconciliada para o Senhor que vem.",
-    };
-  }
-
-  if (
-    lower.includes("natal") ||
-    lower.includes("sagrada família") ||
-    lower.includes("santa maria, mãe de deus") ||
-    lower.includes("epifania") ||
-    lower.includes("batismo do senhor") ||
-    isoDate.slice(5) >= "12-25" ||
-    isoDate.slice(5) <= "01-11"
-  ) {
-    return {
-      season: "Tempo do Natal",
-      color: isMartyr ? "Vermelho" : "Branco",
-      colorBadgeClass: isMartyr
-        ? "bg-red-100 text-red-900 border-red-300"
-        : "bg-amber-50 text-amber-950 border-amber-300",
-      rank,
-      sundayCycle,
-      weekdayCycle,
+    },
+    "Tempo do Natal": {
       summary:
         "No Tempo do Natal, a Igreja celebra o mistério da Encarnação do Verbo — Deus que assume a nossa humanidade em Belém para nos comunicar a filiação divina — e as primeiras manifestações (Epifania e Batismo) de Cristo como Luz para todas as nações.",
       prayerFocus:
         "Contemple em silêncio a humildade da manjedoura, agradecendo a proximidade de Deus conosco (Emanuel) e traduzindo a alegria natalina em acolhida fraterna, paz doméstica e caridade com os pequenos.",
-    };
-  }
-
-  if (lower.includes("quaresma") || lower.includes("cinzas") || lower.includes("semana santa")) {
-    return {
-      season: "Tempo da Quaresma",
-      color: isMartyr ? "Vermelho" : "Roxo",
-      colorBadgeClass: "bg-purple-100 text-purple-900 border-purple-300",
-      rank,
-      sundayCycle,
-      weekdayCycle,
+    },
+    "Tempo da Quaresma": {
       summary:
         "A Quaresma é o retiro espiritual de quarenta dias em que toda a Igreja se prepara para a celebração da Páscoa por meio da escuta mais assídua da Palavra de Deus, da conversão do coração e da prática da oração, do jejum e da esmola.",
       prayerFocus:
         "Deixe que o Evangelho examine suas escolhas profundas, busque a reconciliação sacramental e una seus pequenos sacrifícios diários à entrega redentora de Cristo.",
-    };
-  }
-
-  if (lower.includes("páscoa") || lower.includes("pascal") || lower.includes("ascensão") || lower.includes("pentecostes")) {
-    const isPentecost = lower.includes("pentecostes");
-    return {
-      season: "Tempo Pascal",
-      color: isPentecost || isMartyr ? "Vermelho" : "Branco",
-      colorBadgeClass: isPentecost || isMartyr
-        ? "bg-red-100 text-red-900 border-red-300"
-        : "bg-amber-50 text-amber-950 border-amber-300",
-      rank,
-      sundayCycle,
-      weekdayCycle,
+    },
+    "Tríduo Pascal": {
+      summary:
+        "O Sagrado Tríduo Pascal é o coração do Ano Litúrgico: a Igreja celebra a paixão, a morte e a ressurreição de Cristo, da Missa da Ceia do Senhor até as Vésperas do Domingo da Páscoa.",
+      prayerFocus:
+        "Acompanhe com recolhimento as celebrações da paixão e da vigília, unindo-se à entrega de Cristo e à alegria da ressurreição.",
+    },
+    "Tempo Pascal": {
       summary:
         "Os cinquenta dias do Tempo Pascal, do Domingo da Ressurreição até Pentecostes, são celebrados com júbilo como um único grande dia de festa, contemplando o Cristo Ressuscitado e o crescimento da Igreja nascente nos Atos dos Apóstolos.",
       prayerFocus:
         "Renove a alegria batismal, peça a efusão do Espírito Santo e testemunhe no cotidiano a esperança da vida nova que venceu o pecado e a morte.",
-    };
-  }
-
-  const isWhiteCelebration =
-    rank === "Solenidade" ||
-    rank === "Festa" ||
-    (rank === "Memória" && !isMartyr && !lower.includes("defuntos"));
-  const isAllSouls = lower.includes("defuntos");
+    },
+    "Tempo Comum": {
+      summary:
+        "No Tempo Comum, a Igreja acompanha de modo contínuo a vida pública, as parábolas, os milagres e o ensinamento de Jesus Cristo. A cor verde simboliza a esperança viva da fé que amadurece na perseverança cotidiana dos discípulos.",
+      prayerFocus:
+        "Escute o Evangelho como um diálogo pessoal com o Mestre no meio das tarefas diárias, deixando que sua sabedoria molde o trabalho, a família e o serviço ao próximo.",
+    },
+  };
 
   return {
-    season: "Tempo Comum",
-    color: isAllSouls
-      ? "Roxo"
-      : isMartyr
-        ? "Vermelho"
-        : isWhiteCelebration
-          ? "Branco"
-          : "Verde",
-    colorBadgeClass: isAllSouls
-      ? "bg-purple-100 text-purple-900 border-purple-300"
-      : isMartyr
-        ? "bg-red-100 text-red-900 border-red-300"
-        : isWhiteCelebration
-          ? "bg-amber-50 text-amber-950 border-amber-300"
-          : "bg-emerald-100 text-emerald-900 border-emerald-300",
+    season,
+    color: vestment.color,
+    colorBadgeClass: vestment.colorBadgeClass,
     rank,
     sundayCycle,
     weekdayCycle,
-    summary:
-      "No Tempo Comum, a Igreja acompanha de modo contínuo a vida pública, as parábolas, os milagres e o ensinamento de Jesus Cristo. A cor verde simboliza a esperança viva da fé que amadurece na perseverança cotidiana dos discípulos.",
-    prayerFocus:
-      "Escute o Evangelho como um diálogo pessoal com o Mestre no meio das tarefas diárias, deixando que sua sabedoria molde o trabalho, a família e o serviço ao próximo.",
+    summary: texts[season].summary,
+    prayerFocus: texts[season].prayerFocus,
   };
 }
 
