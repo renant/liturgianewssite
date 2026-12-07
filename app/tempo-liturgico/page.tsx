@@ -5,8 +5,9 @@ import JsonLd from "@/components/jsonld/JsonLd";
 import { NewsletterPanel } from "@/components/newsletter-panel";
 import { buildPageMetadata, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
-const title = "O que é o tempo litúrgico";
-const description = "Entenda como o ano litúrgico organiza a celebração da vida de Cristo e acompanha a comunidade cristã.";
+const title = "O que é tempo litúrgico e quais são os tempos da Igreja";
+const description =
+  "Tempo litúrgico é cada período do ano da Igreja: Advento, Natal, Quaresma, Tríduo Pascal, Tempo Pascal e Tempo Comum. Veja datas, sentido e cores.";
 const path = "/tempo-liturgico";
 
 export const metadata: Metadata = buildPageMetadata({ title, description, path, type: "article" });
@@ -17,6 +18,10 @@ export default function Page() {
       <Breadcrumbs items={[{ label: title, href: path }]} className="mb-4" />
       <article className="editorial-prose">
         <h1>{title}</h1>
+        <p>
+          <strong>Tempo litúrgico</strong> é cada um dos períodos em que a Igreja divide o ano para celebrar, passo a passo, o mistério de Cristo: Advento, Natal, Quaresma, Tríduo Pascal, Tempo Pascal e Tempo Comum. Cada tempo tem leituras, orações e cor próprias, e todos giram em torno da Páscoa, porque o ano litúrgico é &ldquo;o desenrolar dos diferentes aspectos do único mistério pascal&rdquo; (
+          <a href="https://www.vatican.va/content/dam/wss/archive/cathechism_po/index_new/p2s1cap2_1135-1209_po.html">Catecismo da Igreja Católica, n. 1171</a>).
+        </p>
         <p>
           O <strong>ano litúrgico</strong> organiza a celebração cristã ao redor de todo o mistério da vida, morte, ressurreição e glorificação de Jesus Cristo. Seu ritmo não coincide simplesmente com o calendário civil de janeiro a dezembro: ele começa no Primeiro Domingo do Advento (entre o final de novembro e o início de dezembro) e encerra-se na Solenidade de Nosso Senhor Jesus Cristo, Rei do Universo, atravessando tempos sagrados com ênfases espirituais próprias.
         </p>
