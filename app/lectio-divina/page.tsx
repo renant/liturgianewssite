@@ -5,8 +5,9 @@ import JsonLd from "@/components/jsonld/JsonLd";
 import { NewsletterPanel } from "@/components/newsletter-panel";
 import { buildPageMetadata, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
-const title = "Lectio divina: o que é e como fazer";
-const description = "Saiba o que é a lectio divina e como fazer a leitura orante da Palavra: leitura, meditação, oração e contemplação, a partir da liturgia e do Evangelho de hoje.";
+const title = "Lectio divina: o que é e como fazer passo a passo";
+const description =
+  "Lectio divina é a leitura orante da Palavra de Deus. Veja como fazer passo a passo, com leitura, meditação, oração e contemplação do Evangelho de hoje.";
 const path = "/lectio-divina";
 
 export const metadata: Metadata = buildPageMetadata({ title, description, path, type: "article" });
@@ -19,6 +20,11 @@ export default function Page() {
         <h1>{title}</h1>
         <p>
           <em>Lectio divina</em> (expressão latina que significa <strong>&ldquo;Leitura Orante da Palavra de Deus&rdquo;</strong>) é uma prática milenar da tradição cristã para se aproximar da Sagrada Escritura em espírito de fé e escuta. Seu objetivo não é estudar o maior número possível de páginas nem fazer apenas uma análise histórica, mas acolher o texto bíblico como Palavra viva, responder a Deus em oração e deixar que o Evangelho ilumine e transforme a vida cotidiana.
+        </p>
+        <p>
+          O Catecismo liga essa prática à oração da Igreja: &ldquo;A lectio divina, na qual a Palavra de Deus é lida e meditada para se tornar oração, é deste modo enraizada na celebração litúrgica&rdquo; (
+          <a href="https://www.vatican.va/content/dam/wss/archive/cathechism_po/index_new/p2s1cap2_1135-1209_po.html">Catecismo da Igreja Católica, n. 1177</a>). Por isso o caminho mais simples para começar é rezar com o Evangelho da{" "}
+          <Link href="/liturgia/hoje">liturgia de hoje</Link>, seguindo os passos abaixo.
         </p>
 
         <h2>A Origem da Leitura Orante na Tradição da Igreja</h2>
@@ -55,7 +61,7 @@ export default function Page() {
 
         <h2>Da Contemplação à Vida (Actio): Levar a Palavra para o dia</h2>
         <p>
-          A tradição espiritual acrescenta um fruto indispensável aos quatro degraus: a <strong>ação (actio)</strong>. A verdadeira escuta da Palavra gera conversão e caridade fraterna (cf. Tg 1,22). Conclua seu momento de <em>Lectio divina</em> escolhendo uma atitude concreta e possível, coerente com o que leu — um gesto de paciência em casa, uma reconciliação, uma ajuda a quem precisa ou a retidão no trabalho.
+          A tradição espiritual acrescenta um fruto indispensável aos quatro degraus: a <strong>ação (actio)</strong>. A verdadeira escuta da Palavra gera conversão e caridade fraterna (cf. Tg 1,22). Conclua seu momento de <em>Lectio divina</em> escolhendo uma atitude concreta e possível, coerente com o que leu: um gesto de paciência em casa, uma reconciliação, uma ajuda a quem precisa ou a retidão no trabalho.
         </p>
 
         <h2>Exemplo Prático: Aplicando os 4 Degraus no Evangelho</h2>
@@ -70,12 +76,39 @@ export default function Page() {
             <strong>Na Meditação (Meditatio):</strong> Você traz essa pergunta de Cristo para o seu próprio coração: hoje, diante das minhas preocupações e cegueiras interiores, o que eu realmente preciso pedir a Jesus para enxergar com fé?
           </li>
           <li>
-            <strong>Na Oração (Oratio):</strong> Você faz sua a súplica humilde do cego — <em>&ldquo;Senhor, que eu veja!&rdquo;</em> —, entregando a Deus uma decisão difícil ou pedindo luz para compreender uma pessoa próxima.
+            <strong>Na Oração (Oratio):</strong> Você faz sua a súplica humilde do cego, <em>&ldquo;Senhor, que eu veja!&rdquo;</em>, entregando a Deus uma decisão difícil ou pedindo luz para compreender uma pessoa próxima.
           </li>
           <li>
             <strong>Na Contemplação e Ação (Contemplatio &amp; Actio):</strong> Você permanece um minuto em silêncio agradecendo a proximidade de Cristo e decide caminhar naquele dia louvando a Deus através da paciência e da atenção a quem precisa de ajuda.
           </li>
         </ul>
+
+        <h2>Lectio divina de hoje: como fazer em 15 minutos</h2>
+        <p>
+          Um roteiro simples para quem está começando, com tempos apenas sugeridos. As perguntas de cada passo são as que o Papa Bento XVI propõe na{" "}
+          <a href="https://www.vatican.va/content/benedict-xvi/pt/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html">Exortação Apostólica Verbum Domini, n. 87</a>.
+        </p>
+        <ol>
+          <li>
+            <strong>Prepare o texto (1 minuto):</strong> abra a <Link href="/liturgia/hoje">liturgia de hoje</Link>, escolha o Evangelho do dia, faça silêncio e peça a luz do Espírito Santo.
+          </li>
+          <li>
+            <strong>Leitura (5 minutos):</strong> leia o Evangelho devagar duas ou três vezes e pergunte &ldquo;o que diz o texto bíblico em si?&rdquo;. Anote a palavra ou a frase que mais chamou sua atenção.
+          </li>
+          <li>
+            <strong>Meditação (4 minutos):</strong> volte a essa frase e pergunte &ldquo;que nos diz o texto bíblico?&rdquo;, ligando-a ao que você vive hoje. A reflexão publicada junto da liturgia pode ajudar nesse passo.
+          </li>
+          <li>
+            <strong>Oração (3 minutos):</strong> responda a Deus com suas palavras, a partir da pergunta &ldquo;que dizemos ao Senhor, em resposta à sua Palavra?&rdquo;: agradeça, peça perdão, interceda ou louve.
+          </li>
+          <li>
+            <strong>Contemplação e ação (2 minutos):</strong> permaneça em silêncio diante do Senhor e escolha um gesto concreto para viver o Evangelho ao longo do dia.
+          </li>
+        </ol>
+        <p>
+          Se quiser rezar também com a primeira leitura ou o salmo, use os mesmos passos. O guia sobre a{" "}
+          <Link href="/blog/importancia-do-salmo-responsorial-na-liturgia-diaria">importância do Salmo Responsorial</Link> mostra como o salmo responde à primeira leitura.
+        </p>
 
         <h2>Conselhos da Tradição Espiritual para Perseverar</h2>
         <p>
@@ -100,7 +133,12 @@ export default function Page() {
         </p>
         <hr />
         <p className="text-xs text-slate-600">
-          <em>Referências documentais: Constituição Dogmática Dei Verbum (nn. 12, 21, 25), Exortação Apostólica Verbum Domini (nn. 86-87), Catecismo da Igreja Católica (nn. 1177, 2700-2719).</em>
+          <em>
+            Referências documentais: <a href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_po.html">Constituição Dogmática Dei Verbum</a> (nn. 12, 21, 25),{" "}
+            <a href="https://www.vatican.va/content/benedict-xvi/pt/apost_exhortations/documents/hf_ben-xvi_exh_20100930_verbum-domini.html">Exortação Apostólica Verbum Domini</a> (nn. 86-87), Catecismo da Igreja Católica (
+            <a href="https://www.vatican.va/content/dam/wss/archive/cathechism_po/index_new/p2s1cap2_1135-1209_po.html">n. 1177</a>,{" "}
+            <a href="https://www.vatican.va/content/dam/wss/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html">nn. 2700-2719</a>).
+          </em>
         </p>
       </article>
       <NewsletterPanel source="lectio_divina" />
