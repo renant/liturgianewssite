@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { contentPublishedAt, contentModifiedAt } from "./content-dates.ts";
+import { parseExportedMetadata } from "./content-metadata.ts";
 
 const now = new Date("2026-10-15T01:00:00Z");
 
@@ -20,4 +21,13 @@ test("data de hoje segue Brasília e timestamps inválidos ou futuros são ignor
   assert.equal(contentModifiedAt({ title: "Amanhã em Brasília", date: "2026-10-15" }, now), undefined);
   assert.equal(contentModifiedAt({ title: "Dia passado", date: "2026-10-14", updatedAt: "2026-10-30T12:00:00Z" }, now), "2026-10-14");
   assert.equal(contentModifiedAt({ title: "Dia passado", date: "2026-10-14", updatedAt: "invalid" }, now), "2026-10-14");
+});
+
+test("artigo do blog usa lastModified como data de atualização no lastmod", () => {
+  const source = 'export const metadata = {\n  title: "Artigo",\n  date: "2026-10-01",\n  lastModified: "2026-10-10",\n};\n';
+  const entry = parseExportedMetadata(source);
+  assert.ok(entry);
+  assert.equal(entry.updatedAt, "2026-10-10");
+  assert.equal(contentModifiedAt(entry, now), "2026-10-10");
+  assert.equal(parseExportedMetadata('export const metadata = { title: "Artigo", date: "2026-10-01" };')?.updatedAt, undefined);
 });
