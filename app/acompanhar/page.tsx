@@ -5,8 +5,8 @@ import JsonLd from "@/components/jsonld/JsonLd";
 import { NewsletterPanel } from "@/components/newsletter-panel";
 import { buildPageMetadata, DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
-const title = "Como acompanhar a liturgia diária";
-const description = "Um caminho simples para ler as leituras do dia com atenção, oração e constância.";
+const title = "Como acompanhar a liturgia diária comentada, com leituras e reflexão";
+const description = "Passo a passo para rezar a liturgia diária: Primeira Leitura, Salmo, Evangelho do dia e a reflexão do Evangelho, com constância e oração.";
 const path = "/acompanhar";
 
 export const metadata: Metadata = buildPageMetadata({ title, description, path, type: "article" });
@@ -33,7 +33,7 @@ export default function Page() {
         </p>
         <p>
           Comece fazendo o Sinal da Cruz e pedindo a luz do Espírito Santo para compreender e acolher o que vai ler. Em seguida, observe a data, a celebração do dia e o tempo litúrgico, depois leia os textos na ordem em que aparecem. Você pode abrir agora a{" "}
-          <Link href="/liturgia/hoje">liturgia de hoje</Link>.
+          <Link href="/liturgia/hoje">liturgia de hoje</Link>. Cada página de liturgia do site traz, depois das leituras, uma reflexão do Evangelho do dia, para quem procura a liturgia diária comentada.
         </p>
 
         <h2>2. Compreenda a ordem das leituras</h2>
