@@ -252,6 +252,37 @@ export function LiturgyPage({
               estrutura da Liturgia da Palavra
             </Link>
             .
+            {entry.date === "2027-01-25" && (
+              <>
+                {" "}Leia também o artigo sobre a{" "}
+                <Link href="/blog/conversao-de-sao-paulo-25-de-janeiro-data-leituras-e-significado" className="text-link">
+                  Festa da Conversão de São Paulo
+                </Link>
+                .
+              </>
+            )}
+            {entry.date === "2027-02-02" && (
+              <>
+                {" "}Leia também o artigo sobre a{" "}
+                <Link href="/blog/apresentacao-do-senhor-2027-significado-velas-e-preceito" className="text-link">
+                  Festa da Apresentação do Senhor em 2027
+                </Link>
+                .
+              </>
+            )}
+            {entry.date === "2027-01-31" && (
+              <>
+                {" "}Para acompanhar o próximo mês, abra o{" "}
+                <Link href="/liturgia/calendario/2027/fevereiro" className="text-link">
+                  calendário litúrgico de fevereiro de 2027
+                </Link>
+                {" "}e leia o artigo sobre a{" "}
+                <Link href="/blog/apresentacao-do-senhor-2027-significado-velas-e-preceito" className="text-link">
+                  Festa da Apresentação do Senhor em 2027
+                </Link>
+                .
+              </>
+            )}
           </p>
         </div>
       </section>

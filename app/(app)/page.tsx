@@ -249,7 +249,7 @@ export default function Home() {
             <Link href="/liturgia" className="text-link">
               calendário litúrgico
             </Link>{" "}
-            ou receber a leitura todas as manhãs em sua caixa de entrada.
+            ou receber a leitura todas as manhãs em sua caixa de entrada.{" "}As leituras de fevereiro, incluindo a Apresentação do Senhor e a Quarta-feira de Cinzas, estão no <Link href="/liturgia/calendario/2027/fevereiro" className="text-link">calendário litúrgico de fevereiro de 2027</Link>.
           </p>
         </div>
       </section>
